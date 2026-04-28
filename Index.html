@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just You 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    text-align:center;
+}
+
+/* screen */
+.screen{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+.active{display:flex;}
+
+h1{font-size:30px;}
+p{max-width:500px; line-height:1.6;}
+
+button{
+    margin:10px;
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+/* heart rain */
+.heart{
+    position:fixed;
+    color:white;
+    animation:fall 5s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="start" class="screen active">
+    <h1>Hey you 😏</h1>
+    <p>I wanna play a small game with you…</p>
+    <button onclick="next('q1')">Let’s go 💖</button>
+</div>
+
+<!-- Q1 -->
+<div id="q1" class="screen">
+    <h1>First question…</h1>
+    <p>What am I to you?</p>
+    <button onclick="ans1('cute')">Cute 😌</button>
+    <button onclick="ans1('annoying')">Annoying 😜</button>
+</div>
+
+<!-- Q1 RESPONSE -->
+<div id="q1r" class="screen">
+    <h1 id="q1text"></h1>
+    <button onclick="next('q2')">Next 💌</button>
+</div>
+
+<!-- Q2 -->
+<div id="q2" class="screen">
+    <h1>Be honest… 😏</h1>
+    <p>Do you miss me?</p>
+    <button onclick="ans2(true)">Yes 🥺</button>
+    <button onclick="ans2(false)">No 😤</button>
+</div>
+
+<!-- Q2 RESPONSE -->
+<div id="q2r" class="screen">
+    <h1 id="q2text"></h1>
+    <button onclick="next('q3')">Next 💖</button>
+</div>
+
+<!-- Q3 -->
+<div id="q3" class="screen">
+    <h1>Last one…</h1>
+    <p>Stay with me?</p>
+    <button onclick="next('final')">Always ❤️</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen">
+    <h1>That’s all I wanted 😌</h1>
+    <p id="finalMsg"></p>
+</div>
+
+<script>
+
+// navigation
+function next(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// answers
+function ans1(choice){
+    next('q1r');
+    let text = document.getElementById("q1text");
+
+    if(choice==='cute'){
+        text.innerText="I knew it 😌💖";
+    } else {
+        text.innerText="Annoying?? still yours 😏❤️";
+    }
+}
+
+function ans2(val){
+    next('q2r');
+    let text = document.getElementById("q2text");
+
+    if(val){
+        text.innerText="I miss you more 🥺";
+    } else {
+        text.innerText="Liar 😏 I know you do";
+    }
+}
+
+// final
+document.getElementById("finalMsg").innerText =
+"You don’t have to say much…\n\n" +
+"but having you in my life feels right 💖";
+
+// hearts
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+  </html>
